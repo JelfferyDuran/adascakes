@@ -57,6 +57,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(253,248,241,.
 .nav-cta{background:linear-gradient(120deg,var(--amber),var(--caramel));color:#fff!important;padding:.5rem 1.1rem;border-radius:99px;font-weight:600!important}
 .lang-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:.38rem .85rem;font-family:var(--sans);font-size:.78rem;font-weight:600;cursor:pointer;transition:.2s}
 .lang-btn:hover{border-color:var(--caramel);color:var(--amber)}
+
+.price-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem}
+@media(max-width:860px){.price-tiers{grid-template-columns:1fr}}
+.ptier{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:2rem 1.6rem;text-align:center;transition:.3s;position:relative}
+.ptier:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(62,46,40,.3)}
+.ptier.hot{border:1.5px solid var(--caramel);background:linear-gradient(170deg,var(--cream),var(--blush-2))}
+.ptier.hot::before{content:'★ MÁS PEDIDO';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--amber),var(--caramel));color:#fff;font-size:.58rem;letter-spacing:.14em;font-weight:700;padding:.3rem .8rem;border-radius:99px;white-space:nowrap}
+.pt-num{font-size:1.8rem;margin-bottom:.5rem}
+.pt-range{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--amber)}
+.ptier h3{font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:.35rem 0 .4rem}
+.ptier p{font-size:.82rem;color:var(--ink-soft);font-weight:300}
+
 /* MOBILE MENU */
 .burger{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
 .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;transition:.25s}
@@ -99,6 +111,15 @@ section{padding:4rem 0}
 .badge.gold{background:linear-gradient(120deg,#8f6f2c,var(--gold))}
 .card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;flex:1}
 .card-body h3{font-family:var(--serif);font-size:1.18rem;font-weight:700;margin-bottom:.28rem}
+.card-price{display:flex;align-items:baseline;gap:.45rem;margin-bottom:.3rem}
+.card-price .from{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.card-price .amt{font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--amber)}
+.card-price .amt small{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+.badge.gold{background:linear-gradient(120deg,#8f6f2c,var(--gold))}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.tag{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:.28rem .6rem;border-radius:99px;background:var(--bg2);color:var(--ink-soft)}
+.tag.hot{background:rgba(201,123,74,.14);color:var(--amber);border:1px solid rgba(201,123,74,.3)}
+.tag.veg{background:rgba(197,160,89,.16);color:#8f6f2c;border:1px solid rgba(197,160,89,.35)}
 .card-body p{font-size:.8rem;color:var(--ink-soft);font-weight:300;flex:1;margin-bottom:.85rem}
 .card .wa{display:block;text-align:center;background:rgba(201,123,74,.1);color:var(--amber);border:1px solid rgba(201,123,74,.3);border-radius:99px;padding:.55rem .8rem;font-size:.78rem;font-weight:600;text-decoration:none;transition:.2s}
 .card .wa:hover{background:linear-gradient(120deg,var(--amber),var(--caramel));color:#fff}
@@ -166,6 +187,7 @@ footer .sig{font-family:var(--serif);font-size:1.1rem;color:var(--amber);margin-
     <span class="nav-sp"></span>
     <div class="nav-links" id="navLinks">
       <a href="#productos" data-i18n="navProducts">Productos</a>
+      <a href="#precios" data-i18n="navPrices">Precios</a>
       <a href="#como-ordenar" data-i18n="navOrder">Cómo Ordenar</a>
       <a href="#faq" data-i18n="navFaq">Preguntas</a>
       <a href="#contacto" data-i18n="navContact">Contacto</a>
@@ -216,6 +238,39 @@ footer .sig{font-family:var(--serif);font-size:1.1rem;color:var(--amber);margin-
       <p data-i18n="prodSub">Cada pastel es personalizado. Escoge tu favorito y ordénalo por WhatsApp — recuerda pedirlo con anticipación.</p>
     </div>
     <div id="catRows"></div>
+  </div>
+</section>
+
+
+<!-- PRICING GUIDE -->
+<section id="precios" style="background:var(--bg2);border-radius:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k" data-i18n="pgKicker">Guía de precios</div>
+      <h2 data-i18n="pgTitle">Precios de referencia</h2>
+      <p data-i18n="pgSub">Cada pastel es único. Estos son rangos de mercado para que te hagas una idea — el precio final depende del tamaño, relleno y diseño.</p>
+    </div>
+    <div class="price-tiers reveal">
+      <div class="ptier">
+        <div class="pt-num">🎂</div>
+        <div class="pt-range" data-i18n="pg1r">$55 – $85</div>
+        <h3 data-i18n="pg1t">Pasteles clásicos</h3>
+        <p data-i18n="pg1d">Beso de ángel, bizcocho dominicano y pasteles sencillos. Sírven 10–15 personas.</p>
+      </div>
+      <div class="ptier hot">
+        <div class="pt-num">✨</div>
+        <div class="pt-range" data-i18n="pg2r">$90 – $150</div>
+        <h3 data-i18n="pg2t">Pasteles decorados</h3>
+        <p data-i18n="pg2d">Temas, figuras, princesas y diseños personalizados con fondant y detalles artesanales.</p>
+      </div>
+      <div class="ptier">
+        <div class="pt-num">💍</div>
+        <div class="pt-range" data-i18n="pg3r">$150+</div>
+        <h3 data-i18n="pg3t">Bodas & eventos</h3>
+        <p data-i18n="pg3d">Pasteles nupciales y mesas de postres completas — cotización según invitados y diseño.</p>
+      </div>
+    </div>
+    <div class="note-box reveal" data-i18n="pgNote"><b>💡 Precios de referencia del mercado</b> · El precio final se confirma por WhatsApp según tu pedido.</div>
   </div>
 </section>
 
@@ -281,22 +336,22 @@ footer .sig{font-family:var(--serif);font-size:1.1rem;color:var(--amber);margin-
 <script>
 /* ============ CATALOG (curated from Instagram scrape, 2026-08-20) ============ */
 var CATALOG = [
- {name:"Beso de Ángel", en:"Beso de Ángel (Angel's Kiss)", cat:"Favoritos", catEn:"Favorites", img:"assets/products/01-DT_keCckTsy.jpg", desc:"Nuestro clásico tres leches: suave, esponjoso y con el punto perfecto de dulzura.", enDesc:"Our classic tres leches: soft, airy, perfectly sweet.", tag:"best"},
- {name:"Beso de Ángel de Pistacho", en:"Pistachio Angel's Kiss", cat:"Favoritos", catEn:"Favorites", img:"assets/products/14-DcKQVEyOUF_.jpg", desc:"La versión gourmet del clásico: crema de pistacho natural.", enDesc:"The gourmet version: natural pistachio cream.", tag:"new"},
- {name:"Pastel Piña Colada", en:"Piña Colada Cake", cat:"Biscochos", catEn:"Cakes", img:"assets/products/04-DaPQZoyuWJt.jpg", desc:"Bizcocho dominicano con relleno de piña colada.", enDesc:"Dominican cake with piña colada filling.", tag:"best"},
- {name:"Beso de Ángel con Dulce de Leche", en:"Angel's Kiss with Dulce de Leche", cat:"Favoritos", catEn:"Favorites", img:"assets/products/02-DP1eVNlDSNp.jpg", desc:"La pregunta del millón: ¿simple o con dulce de leche?", enDesc:"The million-dollar question: plain or dulce de leche?", tag:"best"},
- {name:"Pastel Rellenos Clásicos", en:"Classic Fillings Cake", cat:"Biscochos", catEn:"Cakes", img:"assets/products/03-DQ-WiIukeo5.jpg", desc:"Elige tu relleno favorito en un solo pastel dominicano.", enDesc:"Pick your favorite filling in one Dominican cake.", tag:""},
- {name:"Beso de Ángel Maracuyá", en:"Passion Fruit Angel's Kiss", cat:"Favoritos", catEn:"Favorites", img:"assets/products/06-DSWYJoRjWYG.jpg", desc:"Tres leches con el toque tropical de la pasión.", enDesc:"Tres leches with a tropical passion fruit touch.", tag:""},
- {name:"Pastel Elegante Nupcial", en:"Elegant Wedding Cake", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/07-DUYQxrEEezC.jpg", desc:"Arte comestible en su versión más elegante.", enDesc:"Edible art at its most elegant.", tag:"premium"},
- {name:"Cake de Princesa", en:"Princess Cake", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/10-Db8wESMltUy.jpg", desc:"Delicado y lleno de ternura, con cake pops y cupcakes.", enDesc:"Delicate and tender, with cake pops and cupcakes.", tag:"best"},
- {name:"Pastel Simple & Elegante", en:"Simple & Elegant Cake", cat:"Biscochos", catEn:"Cakes", img:"assets/products/11-DYfzlgGO9cl.jpg", desc:"Simple, elegante y delicioso. Todo en un solo pastel.", enDesc:"Simple, elegant, delicious — all in one cake.", tag:""},
- {name:"Pastel del Mes del Amor", en:"Month of Love Cake", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/12-DURfeLjkqw2.jpg", desc:"La mejor bienvenida al mes del amor.", enDesc:"The sweetest welcome to the month of love.", tag:""},
- {name:"Pastel Primaveral", en:"Spring Cake", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/13-DW4CwzkjluH.jpg", desc:"Tierno y muy primaveral: flores y frescura.", enDesc:"Tender and spring-fresh, full of flowers.", tag:""},
- {name:"Pastel de Cumpleaños", en:"Birthday Cake", cat:"Biscochos", catEn:"Cakes", img:"assets/products/05-Da071Kduqjy.jpg", desc:"Biscocho dominicano para tus celebraciones.", enDesc:"Dominican cake for your celebrations.", tag:""},
- {name:"Pastel Temático Auto", en:"Car Theme Cake", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/15-DXIYUocjhVg.jpg", desc:"¿Buscas un pastel así de especial? Ordena el tuyo.", enDesc:"Looking for a cake this special? Order yours.", tag:""},
- {name:"Biscocho Tradicional", en:"Traditional Cake", cat:"Biscochos", catEn:"Cakes", img:"assets/products/08-DVj9jqLjSXN.jpg", desc:"El sabor de casa: bizcocho dominicano artesanal.", enDesc:"The taste of home: artisanal Dominican cake.", tag:""},
- {name:"Postres Individuales", en:"Individual Desserts", cat:"Postres", catEn:"Desserts", img:"assets/products/09-DYm8o6bOZN9.jpg", desc:"Antojitos dulces para compartir o llevar.", enDesc:"Sweet treats to share or take home.", tag:""},
- {name:"Pastel Especial Encargo", en:"Custom Cake", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/16-DS0oEeXEkQe.jpg", desc:"Agenda tu fecha con anticipación y lo hacemos realidad.", enDesc:"Book ahead and we'll make it happen.", tag:""}
+ {name:"Beso de Ángel", en:"Beso de Ángel (Angel's Kiss)", p:"$55", cat:"Favoritos", catEn:"Favorites", img:"assets/products/01-DT_keCckTsy.jpg", desc:"Nuestro clásico tres leches: suave, esponjoso y con el punto perfecto de dulzura.", enDesc:"Our classic tres leches: soft, airy, perfectly sweet.", tag:"best"},
+ {name:"Beso de Ángel de Pistacho", en:"Pistachio Angel's Kiss", p:"$65", cat:"Favoritos", catEn:"Favorites", img:"assets/products/14-DcKQVEyOUF_.jpg", desc:"La versión gourmet del clásico: crema de pistacho natural.", enDesc:"The gourmet version: natural pistachio cream.", tag:"new"},
+ {name:"Pastel Piña Colada", en:"Piña Colada Cake", p:"$60", cat:"Biscochos", catEn:"Cakes", img:"assets/products/04-DaPQZoyuWJt.jpg", desc:"Bizcocho dominicano con relleno de piña colada.", enDesc:"Dominican cake with piña colada filling.", tag:"best"},
+ {name:"Beso de Ángel con Dulce de Leche", en:"Angel's Kiss with Dulce de Leche", p:"$60", cat:"Favoritos", catEn:"Favorites", img:"assets/products/02-DP1eVNlDSNp.jpg", desc:"La pregunta del millón: ¿simple o con dulce de leche?", enDesc:"The million-dollar question: plain or dulce de leche?", tag:"best"},
+ {name:"Pastel Rellenos Clásicos", en:"Classic Fillings Cake", p:"$65", cat:"Biscochos", catEn:"Cakes", img:"assets/products/03-DQ-WiIukeo5.jpg", desc:"Elige tu relleno favorito en un solo pastel dominicano.", enDesc:"Pick your favorite filling in one Dominican cake.", tag:""},
+ {name:"Beso de Ángel Maracuyá", en:"Passion Fruit Angel's Kiss", p:"$60", cat:"Favoritos", catEn:"Favorites", img:"assets/products/06-DSWYJoRjWYG.jpg", desc:"Tres leches con el toque tropical de la pasión.", enDesc:"Tres leches with a tropical passion fruit touch.", tag:""},
+ {name:"Pastel Elegante Nupcial", en:"Elegant Wedding Cake", p:"$150", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/07-DUYQxrEEezC.jpg", desc:"Arte comestible en su versión más elegante.", enDesc:"Edible art at its most elegant.", tag:"premium"},
+ {name:"Cake de Princesa", en:"Princess Cake", p:"$120", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/10-Db8wESMltUy.jpg", desc:"Delicado y lleno de ternura, con cake pops y cupcakes.", enDesc:"Delicate and tender, with cake pops and cupcakes.", tag:"best"},
+ {name:"Pastel Simple & Elegante", en:"Simple & Elegant Cake", p:"$75", cat:"Biscochos", catEn:"Cakes", img:"assets/products/11-DYfzlgGO9cl.jpg", desc:"Simple, elegante y delicioso. Todo en un solo pastel.", enDesc:"Simple, elegant, delicious — all in one cake.", tag:""},
+ {name:"Pastel del Mes del Amor", en:"Month of Love Cake", p:"$80", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/12-DURfeLjkqw2.jpg", desc:"La mejor bienvenida al mes del amor.", enDesc:"The sweetest welcome to the month of love.", tag:""},
+ {name:"Pastel Primaveral", en:"Spring Cake", p:"$85", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/13-DW4CwzkjluH.jpg", desc:"Tierno y muy primaveral: flores y frescura.", enDesc:"Tender and spring-fresh, full of flowers.", tag:""},
+ {name:"Pastel de Cumpleaños", en:"Birthday Cake", p:"$75", cat:"Biscochos", catEn:"Cakes", img:"assets/products/05-Da071Kduqjy.jpg", desc:"Biscocho dominicano para tus celebraciones.", enDesc:"Dominican cake for your celebrations.", tag:""},
+ {name:"Pastel Temático Auto", en:"Car Theme Cake", p:"$120", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/15-DXIYUocjhVg.jpg", desc:"¿Buscas un pastel así de especial? Ordena el tuyo.", enDesc:"Looking for a cake this special? Order yours.", tag:""},
+ {name:"Biscocho Tradicional", en:"Traditional Cake", p:"$65", cat:"Biscochos", catEn:"Cakes", img:"assets/products/08-DVj9jqLjSXN.jpg", desc:"El sabor de casa: bizcocho dominicano artesanal.", enDesc:"The taste of home: artisanal Dominican cake.", tag:""},
+ {name:"Postres Individuales", en:"Individual Desserts", p:"$6", cat:"Postres", catEn:"Desserts", img:"assets/products/09-DYm8o6bOZN9.jpg", desc:"Antojitos dulces para compartir o llevar.", enDesc:"Sweet treats to share or take home.", tag:""},
+ {name:"Pastel Especial Encargo", en:"Custom Cake", p:"$100", cat:"Ocasiones", catEn:"Occasions", img:"assets/products/16-DS0oEeXEkQe.jpg", desc:"Agenda tu fecha con anticipación y lo hacemos realidad.", enDesc:"Book ahead and we'll make it happen.", tag:""}
 ];
 
 var WA = "https://wa.me/message/RBH246QWSPETJ1?text=";
@@ -306,7 +361,7 @@ var LANG = localStorage.getItem('adaLang') || 'es';
 var COPY = {
  es: {
   brandName:"Ada's Cakes & Sweets", brandTag:"NJ Custom Cakes",
-  navProducts:"Productos", navOrder:"Cómo Ordenar", navFaq:"Preguntas", navContact:"Contacto", navCta:"Ordenar por WhatsApp",
+  navProducts:"Productos", navPrices:"Precios", navOrder:"Cómo Ordenar", navFaq:"Preguntas", navContact:"Contacto", navCta:"Ordenar por WhatsApp",
   heroKicker:"Biscocho Dominicano · Mesas de Postres · Custom Cakes",
   heroTitle:"Pasteles que se <em>sienten</em> como <em>abrazos</em> 🍰",
   heroSub:"Cada pastel es preparado con dedicación para que tu evento luzca hermoso y sepa aún mejor. Hecho a mano en North Arlington, NJ.",
@@ -328,12 +383,17 @@ var COPY = {
   folKicker:"Síguenos", folTitle:"Únete a nuestra familia dulce 💗", folSub:"Miles de clientes ya han celebrado con nosotros. Sigue el día a día de nuestros pasteles en Instagram.",
   socIg:"Instagram", socWa:"WhatsApp",
   footLine:"Biscocho Dominicano & Mesas de Postres · North Arlington, NJ", footMade:"Hecho con ❤️ para cada celebración",
+  pgKicker:"Guía de precios", pgTitle:"Precios de referencia", pgSub:"Cada pastel es único. Estos son rangos de mercado para que te hagas una idea — el precio final depende del tamaño, relleno y diseño.",
+  pg1r:"$55 – $85", pg1t:"Pasteles clásicos", pg1d:"Beso de ángel, bizcocho dominicano y pasteles sencillos. Sírven 10–15 personas.",
+  pg2r:"$90 – $150", pg2t:"Pasteles decorados", pg2d:"Temas, figuras, princesas y diseños personalizados con fondant y detalles artesanales.",
+  pg3r:"$150+", pg3t:"Bodas & eventos", pg3d:"Pasteles nupciales y mesas de postres completas — cotización según invitados y diseño.",
+  pgNote:"<b>💡 Precios de referencia del mercado</b> · El precio final se confirma por WhatsApp según tu pedido.",
   orderBtn:"Ordenar por WhatsApp", bestBadge:"Más pedido", newBadge:"Nuevo", premBadge:"Premium",
   waMsg:"Hola Ada, quiero ordenar: "
  },
  en: {
   brandName:"Ada's Cakes & Sweets", brandTag:"NJ Custom Cakes",
-  navProducts:"Products", navOrder:"How to Order", navFaq:"FAQ", navContact:"Contact", navCta:"Order on WhatsApp",
+  navProducts:"Products", navPrices:"Prices", navOrder:"How to Order", navFaq:"FAQ", navContact:"Contact", navCta:"Order on WhatsApp",
   heroKicker:"Dominican Cake · Dessert Tables · Custom Cakes",
   heroTitle:"Cakes that feel like <em>hugs</em> 🍰",
   heroSub:"Every cake is made with dedication so your event looks beautiful and tastes even better. Handmade in North Arlington, NJ.",
@@ -355,6 +415,11 @@ var COPY = {
   folKicker:"Follow us", folTitle:"Join our sweet family 💗", folSub:"Thousands of customers have already celebrated with us. Follow our cakes on Instagram.",
   socIg:"Instagram", socWa:"WhatsApp",
   footLine:"Dominican Cake & Dessert Tables · North Arlington, NJ", footMade:"Made with ❤️ for every celebration",
+  pgKicker:"Price guide", pgTitle:"Reference prices", pgSub:"Every cake is unique. These are market ranges to give you an idea — the final price depends on size, filling and design.",
+  pg1r:"$55 – $85", pg1t:"Classic cakes", pg1d:"Angel's Kiss, Dominican cake and simple cakes. Serves 10–15.",
+  pg2r:"$90 – $150", pg2t:"Decorated cakes", pg2d:"Themes, figures, princesses and custom designs with fondant and artisanal details.",
+  pg3r:"$150+", pg3t:"Weddings & events", pg3d:"Wedding cakes and full dessert tables — quoted by guests and design.",
+  pgNote:"<b>💡 Market reference prices</b> · The final price is confirmed on WhatsApp for your order.",
   orderBtn:"Order on WhatsApp", bestBadge:"Best seller", newBadge:"New", premBadge:"Premium",
   waMsg:"Hi Ada, I'd like to order: "
  }
@@ -366,7 +431,7 @@ function cardHTML(p){
   var name = LANG==='es' ? p.name : p.en;
   var desc = LANG==='es' ? p.desc : p.enDesc;
   var msg = encodeURIComponent((LANG==='es'?COPY.es.waMsg:COPY.en.waMsg) + name);
-  return '<div class="card"><div class="imgwrap">'+badge+'<img src="'+p.img+'" alt="'+name+'" loading="lazy"></div><div class="card-body"><h3>'+name+'</h3><p>'+desc+'</p><a class="wa" href="'+WA+msg+'" target="_blank" rel="noopener">'+ (LANG==='es'?COPY.es.orderBtn:COPY.en.orderBtn) +'</a></div></div>';
+  return '<div class="card"><div class="imgwrap">'+badge+'<img src="'+p.img+'" alt="'+name+'" loading="lazy"></div><div class="card-body"><h3>'+name+'</h3><div class="card-price"><span class="from">'+(LANG==='es'?'desde':'from')+'</span><span class="amt">'+p.p+'</span></div><p>'+desc+'</p><a class="wa" href="'+WA+msg+'" target="_blank" rel="noopener">'+ (LANG==='es'?COPY.es.orderBtn:COPY.en.orderBtn) +'</a></div></div>';
 }
 
 function renderProducts(){
@@ -385,7 +450,7 @@ function renderProducts(){
   best.forEach(function(p){
     var name = LANG==='es'?p.name:p.en, desc = LANG==='es'?p.desc:p.enDesc;
     var msg = encodeURIComponent((LANG==='es'?COPY.es.waMsg:COPY.en.waMsg) + name);
-    bhtml += '<div class="best-card"><img src="'+p.img+'" alt="'+name+'"><div><h4>'+name+'</h4><p>'+desc+'</p><a href="'+WA+msg+'" target="_blank" rel="noopener">'+(LANG==='es'?COPY.es.orderBtn:COPY.en.orderBtn)+' →</a></div></div>';
+    bhtml += '<div class="best-card"><img src="'+p.img+'" alt="'+name+'"><div><h4>'+name+'</h4><div class="card-price"><span class="from">'+(LANG==='es'?'desde':'from')+'</span><span class="amt">'+p.p+'</span></div><p>'+desc+'</p><a href="'+WA+msg+'" target="_blank" rel="noopener">'+(LANG==='es'?COPY.es.orderBtn:COPY.en.orderBtn)+' →</a></div></div>';
   });
   document.getElementById('bestGrid').innerHTML = bhtml;
 }
