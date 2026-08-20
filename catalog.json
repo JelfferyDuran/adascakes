@@ -1,0 +1,18 @@
+[
+  {"name": "Beso de Ángel", "cat": "Favoritos", "img": "assets/products/01-DT_keCckTsy.jpg", "desc": "Nuestro clásico tres leches que no puede faltar: suave, esponjoso y con el punto perfecto de dulzura.", "score": 1050, "likes": 87, "tag": "best"},
+  {"name": "Beso de Ángel de Pistacho", "cat": "Favoritos", "img": "assets/products/14-DcKQVEyOUF_.jpg", "desc": "La versión gourmet del clásico: crema de pistacho natural y textura irresistible.", "score": 198, "likes": 21, "tag": "new"},
+  {"name": "Pastel Piña Colada", "cat": "Biscochos", "img": "assets/products/04-DaPQZoyuWJt.jpg", "desc": "Bizcocho dominicano con relleno de piña colada — porciones que saben a paraíso.", "score": 741, "likes": 56, "tag": "best"},
+  {"name": "Beso de Ángel con Dulce de Leche", "cat": "Favoritos", "img": "assets/products/02-DP1eVNlDSNp.jpg", "desc": "La pregunta del millón: ¿simple o con dulce de leche? Pruébalo y decide.", "score": 924, "likes": 67, "tag": "best"},
+  {"name": "Pastel Rellenos Clásicos", "cat": "Biscochos", "img": "assets/products/03-DQ-WiIukeo5.jpg", "desc": "Elige tu relleno favorito: los dos que todos aman, en un solo pastel dominicano.", "score": 844, "likes": 71, "tag": ""},
+  {"name": "Beso de Ángel Maracuyá", "cat": "Favoritos", "img": "assets/products/06-DSWYJoRjWYG.jpg", "desc": "Tres leches con el toque tropical de la pasión — fresco, cremoso y único.", "score": 463, "likes": 32, "tag": ""},
+  {"name": "Pastel Elegante Nupcial", "cat": "Ocasiones", "img": "assets/products/07-DUYQxrEEezC.jpg", "desc": "Arte comestible en su versión más elegante. Perfecto para bodas y celebraciones formales.", "score": 354, "likes": 52, "tag": "premium"},
+  {"name": "Cake de Princesa", "cat": "Ocasiones", "img": "assets/products/10-Db8wESMltUy.jpg", "desc": "Delicado, elegante y lleno de ternura para celebrar la llegada de una princesa. Con cake pops y cupcakes.", "score": 277, "likes": 265, "tag": "best"},
+  {"name": "Pastel Simple & Elegante", "cat": "Biscochos", "img": "assets/products/11-DYfzlgGO9cl.jpg", "desc": "Simple, elegante y delicioso. Todo en un solo pastel, hecho a tu medida.", "score": 231, "likes": 33, "tag": ""},
+  {"name": "Pastel del Mes del Amor", "cat": "Ocasiones", "img": "assets/products/12-DURfeLjkqw2.jpg", "desc": "La mejor bienvenida al mes del amor: un pastel para celebrar en pareja.", "score": 210, "likes": 34, "tag": ""},
+  {"name": "Pastel Primaveral", "cat": "Ocasiones", "img": "assets/products/13-DW4CwzkjluH.jpg", "desc": "Tierno y muy primaveral: flores, color y frescura para cualquier ocasión.", "score": 201, "likes": 20, "tag": ""},
+  {"name": "Pastel de Cumpleaños", "cat": "Biscochos", "img": "assets/products/05-Da071Kduqjy.jpg", "desc": "Biscocho dominicano para tus celebraciones — con el relleno que más te guste.", "score": 478, "likes": 28, "tag": ""},
+  {"name": "Pastel Temático Auto", "cat": "Ocasiones", "img": "assets/products/15-DXIYUocjhVg.jpg", "desc": "¿Buscas un pastel así de especial? Ordena el tuyo con una semana de anticipación.", "score": 184, "likes": 22, "tag": ""},
+  {"name": "Biscocho Tradicional", "cat": "Biscochos", "img": "assets/products/08-DVj9jqLjSXN.jpg", "desc": "El sabor de casa: bizcocho dominicano artesanal como se hace en familia.", "score": 292, "likes": 19, "tag": ""},
+  {"name": "Postres Individuales", "cat": "Postres", "img": "assets/products/09-DYm8o6bOZN9.jpg", "desc": "Antojitos dulces para compartir o para llevarte el sabor al día siguiente.", "score": 288, "likes": 20, "tag": ""},
+  {"name": "Pastel Especial Encargo", "cat": "Ocasiones", "img": "assets/products/16-DS0oEeXEkQe.jpg", "desc": "¿Cuál sería la ocasión perfecta? Agenda tu fecha con anticipación y lo hacemos realidad.", "score": 161, "likes": 24, "tag": ""}
+]
